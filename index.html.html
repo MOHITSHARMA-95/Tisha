@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Journey Through Memories</title>
+<style>
+:root{--ink:#35283b;--muted:#786a7d;--pink:#f5a9bd;--rose:#d95f83;--cream:#fff8f4;--lav:#eee8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle at 15% 10%,#ffe0e8 0,transparent 34%),radial-gradient(circle at 90% 85%,#e7e1ff 0,transparent 35%),linear-gradient(135deg,#fff8f3,#fff0f4 55%,#f7f2ff);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}.shell{width:min(920px,calc(100% - 30px));margin:auto;padding:22px 0 42px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.brand{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#9b7185;font-weight:800}.counter{font-size:.76rem;color:var(--muted);background:#ffffffa8;border:1px solid white;padding:8px 12px;border-radius:30px}
+.progress{height:5px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin-bottom:20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ed9bb3,#b6a0ed);transition:width .4s}
+main{flex:1;display:grid;place-items:center}.panel{width:100%;max-width:800px;background:#ffffffce;backdrop-filter:blur(12px);border:1px solid white;border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:0 22px 70px #9b66851c;text-align:center;animation:arrive .45s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{color:#b56b86;text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:800;margin:0 0 13px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(2.3rem,7vw,4.5rem);margin:0 0 18px}h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 14px}.name{color:var(--rose);font-style:italic}
+p{color:var(--muted);font-size:1rem;line-height:1.75;margin:0 auto 18px;max-width:600px}.decor{font-size:2.8rem;letter-spacing:.15em;margin:8px 0 20px;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}.btn{padding:12px 21px;border-radius:999px;font-weight:800;transition:.2s;box-shadow:0 8px 18px #b66c8720}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(120deg,#df7898,#b18cda);color:white}.soft{background:white;color:#93647b;border:1px solid #f0dce5}
+.question-mark{font:3rem Georgia;color:#d58ba5}.note{font:italic 1.08rem Georgia;color:#a16e83;margin-top:18px}
+.memory-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px;align-items:center;text-align:left}.photo-wrap{position:relative;min-height:320px;background:linear-gradient(145deg,#f7dce4,#e9e2fa);border:9px solid white;border-radius:18px;box-shadow:0 12px 28px #64465b20;display:grid;place-items:center;overflow:hidden;transform:rotate(-1deg)}.photo-wrap img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.photo-placeholder{padding:20px;color:#997b91;text-align:center}.photo-placeholder b{display:block;font-size:2.5rem}.memory-copy p{margin-left:0}.upload{display:inline-block;color:#986a82;font-size:.83rem;font-weight:800;margin-top:8px;cursor:pointer}.upload input{display:none}
+.reveal{margin-top:18px;padding:15px;border:1px dashed #e3b6c8;border-radius:16px;background:#fff8fb}.reveal button{background:none;color:#bd6688;font-weight:800}.reveal-content{display:none;margin-top:12px;color:var(--muted);line-height:1.7}.reveal.open .reveal-content{display:block;animation:arrive .4s ease}
+.pill{display:inline-block;padding:7px 12px;border-radius:30px;background:#f8eaf0;color:#a65d7b;font-size:.8rem;font-weight:800;margin:4px}.choice{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0}.choice button{padding:9px 14px;border:1px solid #efd7e2;border-radius:30px;background:#fff;color:#94647d}.choice button.active{background:#f4dce6;border-color:#d98ca8}
+.voice-grid{display:grid;grid-template-columns: minmax(180px, .8fr) minmax(0,1.2fr);gap:25px;align-items:center;text-align:left}.avatar{width:min(250px,65vw);aspect-ratio:1;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f6dce7,#e6defb);border:9px solid white;box-shadow:0 12px 30px #74536b25;overflow:hidden;position:relative;display:grid;place-items:center}.avatar img{width:100%;height:100%;object-fit:cover}.avatar .face{font-size:5rem}.avatar.playing{animation:talk .32s ease-in-out infinite alternate;box-shadow:0 0 0 10px #edb2c966,0 0 0 22px #edb2c933,0 12px 30px #74536b25}@keyframes talk{from{transform:scale(1)}to{transform:scale(1.035)}}
+.audio-box{background:#fff8fb;border:1px solid #f0dce5;padding:17px;border-radius:18px}.audio-box audio{width:100%;margin-top:10px}.audio-box input{max-width:100%}.small{font-size:.8rem;color:#9a8492;line-height:1.55}
+footer{text-align:center;color:#a48d9b;font-size:.72rem;padding-top:20px;letter-spacing:.04em}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;opacity:.85;pointer-events:none;z-index:5;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(max-width:650px){.memory-layout,.voice-grid{grid-template-columns:1fr;text-align:center}.photo-wrap{min-height:260px;max-width:380px;width:100%;margin:auto}.memory-copy p{margin-left:auto}.shell{padding-top:15px}.panel{border-radius:23px}}
+</style></head>
+<body><div class="shell">
+<div class="top"><div class="brand">✦ A little celebration of you ✦</div><div class="counter" id="counter">A special day</div></div>
+<div class="progress"><div class="bar" id="bar"></div></div><main><section class="panel" id="stage" aria-live="polite"></section></main>
+<footer>MADE WITH LOVE · A LITTLE JOURNEY THROUGH THE MOMENTS THAT MATTER</footer></div>
+<audio id="music" loop></audio><script>
+/* EDIT STORY CONTENT HERE. Add photo paths to each memory's photo property if hosting images alongside this file. */
+const STORY={
+ questions:[
+ {q:"Ready to take a little trip down memory lane?",sub:"A few smiles, stories and surprises are waiting for you.",yes:"Let's go!",no:"Okay, surprise me"},
+ {q:"Do you believe little moments become the biggest memories?",sub:"The random laughs, long conversations and ordinary days that became special.",yes:"Absolutely!",no:"I think so"},
+ {q:"Can we agree your best chapters are still ahead?",sub:"A new year means new adventures, new lessons and countless reasons to smile.",yes:"A big YES!",no:"Of course"}
+ ],
+ memories:[
+ {title:"The moments that stay",tag:"CHAPTER ONE · THE GOOD OLD DAYS",memory:"Some moments seem ordinary when they happen, but become priceless when we look back. Here's to every laugh, every conversation and every little memory worth keeping.",wish:"May life keep giving you reasons to smile.",secret:"Remember the little things: the jokes that made no sense to anyone else, the spontaneous plans, and the moments when simply being together was enough.",photo:""},
+ {title:"A person worth celebrating",tag:"CHAPTER TWO · WHAT MAKES YOU, YOU",memory:"Your kindness, energy and the way you make moments memorable are part of what makes you special. Never underestimate the happiness you bring to people around you.",wish:"Keep being wonderfully, unapologetically you.",secret:"The world is better with your particular mix of laughter, warmth and individuality in it. Never feel you need to be anyone else.",photo:""},
+ {title:"The best is still ahead",tag:"CHAPTER THREE · THE ROAD AHEAD",memory:"There are places you haven't seen, dreams waiting to take shape and beautiful memories you haven't made yet.",wish:"Wishing you courage, good health, peace and endless joy.",secret:"I hope this year brings you closer to the dreams you sometimes keep to yourself. May you be brave enough to chase them.",photo:""}
+ ],
+ closing:"May you always find happiness in little things, strength in difficult days, and people who make every journey worthwhile. Keep dreaming, growing and smiling. You deserve all the good things coming your way."
+};
+const RELATIONSHIPS={
+ Friend:{intro:"To a friend who makes ordinary days extraordinary.",q:"Ready to revisit the laughs, adventures and unforgettable friendship moments?",closing:"Here's to more adventures, ridiculous laughter and a friendship that keeps getting better."},
+ Sibling:{intro:"To my partner-in-crime, my forever family.",q:"Ready to revisit the chaos, laughter and memories only siblings understand?",closing:"No matter where life takes us, you'll always have a permanent place in my story."},
+ Partner:{intro:"To someone who makes my world a little brighter.",q:"Ready to take a walk through some moments close to my heart?",closing:"May we keep choosing joy, creating memories and making the ordinary feel extraordinary."},
+ Colleague:{intro:"To someone who makes the everyday journey brighter.",q:"Ready to look back at a few moments that made the journey memorable?",closing:"Wishing you continued success, fulfilment and plenty of reasons to celebrate."},
+ Family:{intro:"To someone whose place in my life is truly special.",q:"Ready to revisit a few moments that make our bond special?",closing:"May your days be filled with warmth, good health and the love of people who cherish you."}
+};
+const params=new URLSearchParams(location.search);let person=params.get("name")||decodeURIComponent(location.pathname.split("/").filter(Boolean).pop()||"Someone Special");person=person.replace(/[+_]/g," ").trim();if(!person||person==="index.html")person="Someone Special";
+let relation="Friend",step=0,avatarUrl="",audioUrl="",musicUrl="";
+const stage=document.getElementById("stage"),bar=document.getElementById("bar"),counter=document.getElementById("counter"),music=document.getElementById("music");
+const total=1+1+STORY.questions.length+STORY.memories.length+1+1;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function progress(){bar.style.width=(step/(total-1)*100)+"%";counter.textContent=step===0?"A special day":`Moment ${step} of ${total-1}`}
+function render(){progress();const r=RELATIONSHIPS[relation];
+ if(step===0){stage.innerHTML=`<div class="eyebrow">Today is all about you</div><div class="decor">🎈 ✨ 🎂</div><h1>Happy Birthday,<br><span class="name">${esc(person)}</span>!</h1><p>${esc(r.intro)} Today is a celebration of you, your story and all the wonderful moments that make life special.</p><p>Get comfortable. There's a little journey waiting for you.</p><div class="actions"><button class="btn primary" onclick="next()">Begin the journey ✨</button></div>`;confetti();return}
+ if(step===1){stage.innerHTML=`<div class="eyebrow">Make this story yours</div><h2>What are we celebrating?</h2><p>Choose the relationship that best describes your bond. The story's tone and wishes will adapt.</p><div class="choice">${Object.keys(RELATIONSHIPS).map(x=>`<button class="${relation===x?'active':''}" onclick="setRelation('${x}')">${x}</button>`).join("")}</div><p class="small">${esc(r.intro)}</p><div class="actions"><button class="btn primary" onclick="next()">That's the one →</button></div>`;return}
+ const qi=step-2;
+ if(qi<STORY.questions.length){let q=STORY.questions[qi];stage.innerHTML=`<div class="question-mark">?</div><div class="eyebrow">A little question · ${qi+1} of ${STORY.questions.length}</div><h2>${esc(qi===0?r.q:q.q)}</h2><p>${esc(q.sub)}</p><div class="note">Every birthday is a chance to celebrate your story. 💗</div><div class="actions"><button class="btn primary" onclick="next()">${esc(q.yes)}</button><button class="btn soft" onclick="next()">${esc(q.no)}</button></div>`;return}
+ const mi=qi-STORY.questions.length;
+ if(mi<STORY.memories.length){let m=STORY.memories[mi];stage.innerHTML=`<div class="memory-layout"><div><div class="photo-wrap" id="photo${mi}">${m.photo?`<img src="${esc(m.photo)}" alt="Memory photograph">`:`<div class="photo-placeholder"><b>📷</b><strong>Your favourite photograph goes here</strong><br><small>Upload a photo for this chapter</small></div>`}</div><label class="upload">＋ Add / change photograph<input type="file" accept="image/*" onchange="addPhoto(event,${mi})"></label></div><div class="memory-copy"><div class="eyebrow">${esc(m.tag)}</div><h2>${esc(m.title)}</h2><p>${esc(m.memory)}</p><div class="note">${esc(m.wish)}</div><div class="reveal" id="reveal${mi}"><button onclick="reveal(${mi})">✦ Tap to reveal a hidden memory ✦</button><div class="reveal-content">${esc(m.secret)}</div></div></div></div><div class="actions"><button class="btn soft" onclick="back()">← Previous</button><button class="btn primary" onclick="next()">${mi===STORY.memories.length-1?"A voice message awaits →":"Next memory →"}</button></div>`;return}
+ const voiceStep=2+STORY.questions.length+STORY.memories.length;
+ if(step===voiceStep){stage.innerHTML=`<div class="eyebrow">A special message, just for you</div><h2>A familiar face. A voice from the heart.</h2><div class="voice-grid"><div><div class="avatar" id="avatar">${avatarUrl?`<img src="${avatarUrl}" alt="Personalised avatar">`:`<div class="face">😊</div>`}</div><label class="upload">＋ Upload person's portrait<input type="file" accept="image/*" onchange="setAvatar(event)"></label></div><div><p>${esc(person)}, someone has recorded a little message especially for you. Press play and enjoy this moment.</p><div class="audio-box"><b>🎙️ Your birthday voice message</b><p class="small">Upload a prerecorded audio file (MP3, WAV, M4A, etc.).</p><input type="file" accept="audio/*" onchange="setAudio(event)"><audio id="voiceAudio" controls ${audioUrl?'src="'+audioUrl+'"':''}></audio><p class="small" id="audioHint">${audioUrl?'Your audio is ready. Press play.':'No audio uploaded yet. Add your recording above.'}</p></div><p class="small">The portrait gently animates while the recording plays. This is a lightweight animated-avatar effect, not AI lip-sync.</p></div></div><div class="actions"><button class="btn soft" onclick="back()">← Previous</button><button class="btn primary" onclick="next()">Continue to birthday wish →</button></div>`;wireAudio();return}
+ stage.innerHTML=`<div class="eyebrow">A wish from the heart</div><div class="decor">💖</div><h1>Here's to <span class="name">you</span>, ${esc(person)}!</h1><p>${esc(r.closing)}</p><p>${esc(STORY.closing)}</p><h2 style="color:#c46f91">Happy Birthday once again! 🎂</h2><div class="decor">✨ 🥂 ✨</div><div class="actions"><button class="btn soft" onclick="back()">← Voice message</button><button class="btn primary" onclick="restart()">Relive the memories ↻</button></div>`;confetti()
+}
+function setRelation(x){relation=x;render()}
+function next(){step=Math.min(step+1,total-1);render()}function back(){step=Math.max(step-1,0);render()}function restart(){step=0;render()}
+function reveal(i){document.getElementById("reveal"+i).classList.toggle("open")}
+function addPhoto(e,i){let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);STORY.memories[i].photo=u;render()}
+function setAvatar(e){let f=e.target.files[0];if(!f)return;avatarUrl=URL.createObjectURL(f);render()}
+function setAudio(e){let f=e.target.files[0];if(!f)return;audioUrl=URL.createObjectURL(f);render()}
+function wireAudio(){let a=document.getElementById("voiceAudio"),v=document.getElementById("avatar");if(!a)return;a.onplay=()=>v.classList.add("playing");a.onpause=()=>v.classList.remove("playing");a.onended=()=>v.classList.remove("playing")}
+function confetti(){for(let i=0;i<30;i++){let e=document.createElement("i");e.className="confetti";e.style.left=Math.random()*100+"vw";e.style.background=["#f2a7bd","#d7b7ed","#f2d18b","#b9d9d0"][i%4];e.style.animationDuration=3+Math.random()*3+"s";e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),7000)}}
+render();
+</script></body></html>
